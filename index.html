@@ -3,477 +3,472 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>แบบฟอร์มตรวจสอบกล่อง iSmart OEE — SMC TESTBED</title>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <title>แบบตรวจสอบและบำรุงรักษา — Station iSmart OEE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-void: #090708;
-      --bg-surface: #110c0e;
-      --bg-card: #161013;
-      --bg-row: #1b1317;
-      --bg-row-hover: #24171d;
-      --line: #361d24;
-      --line-bright: #5c2733;
+      --bg-base: #07090e;
+      --bg-panel: #0f141e;
+      --bg-header: linear-gradient(90deg, #1a0c12 0%, #111827 52%, #0c192e 100%);
+      --bg-row: #141b29;
+      --bg-row-hover: #1a2334;
+      --border: #263247;
+      --border-bright: #3b4c6b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
       --red: #dc2626;
-      --red-bright: #ef4444;
-      --red-glow: rgba(220, 38, 38, 0.22);
-      --blue-accent: #1d4ed8;
+      --red-dark: #991b1b;
+      --blue: #2563eb;
       --green: #10b981;
-      --text: #f8fafc;
-      --muted: #a1a1aa;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Prompt', sans-serif;
+      background: radial-gradient(circle at top left, #1c0d14 0%, var(--bg-base) 40%, #091324 100%);
       color: var(--text);
       min-height: 100vh;
       padding: 20px;
-      background-color: var(--bg-void);
-      background-image:
-        radial-gradient(rgba(220, 38, 38, 0.16) 1px, transparent 1px),
-        linear-gradient(135deg, rgba(153, 27, 27, 0.16) 0%, rgba(9, 7, 8, 0.96) 45%, rgba(15, 23, 42, 0.45) 100%);
-      background-size: 16px 16px, 100% 100%;
     }
+    .container { max-width: 1120px; margin: 0 auto; }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      border: 1px solid var(--line-bright);
-      background: rgba(13, 9, 11, 0.92);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-    }
-
-    /* Matrix / Pattern Strip */
-    .pattern-band {
-      height: 44px;
-      border-bottom: 1px solid var(--line);
-      background-color: #0e080a;
-      background-image:
-        radial-gradient(circle, rgba(239, 68, 68, 0.35) 1.2px, transparent 1.2px),
-        repeating-linear-gradient(90deg, rgba(220, 38, 38, 0.06) 0px, rgba(220, 38, 38, 0.06) 1px, transparent 1px, transparent 28px);
-      background-size: 8px 8px, 28px 100%;
+    /* Top Banner */
+    .top-banner {
+      background: var(--bg-header);
+      border: 1px solid var(--border-bright);
+      border-top: 3px solid var(--red);
+      border-radius: 4px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 0 16px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 2px;
-      color: rgba(248, 113, 113, 0.55);
-      overflow: hidden;
-      white-space: nowrap;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.55);
     }
-
-    /* Top Grid Header */
-    .top-grid {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      border-bottom: 1px solid var(--line-bright);
-      background: linear-gradient(90deg, rgba(127, 29, 29, 0.28) 0%, #140d11 55%, rgba(30, 58, 138, 0.18) 100%);
-    }
-    @media (max-width: 860px) { .top-grid { grid-template-columns: 1fr; } }
-
-    .brand-cell {
-      padding: 18px 20px;
+    .brand-lockup {
       display: flex;
       align-items: center;
       gap: 14px;
       flex-wrap: wrap;
-      border-right: 1px solid var(--line);
     }
-    @media (max-width: 860px) {
-      .brand-cell { border-right: none; border-bottom: 1px solid var(--line); }
-    }
-
     .smc-logo-box {
       background: #ffffff;
       padding: 5px 10px;
-      border: 1px solid #cbd5e1;
+      border-radius: 4px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.35);
     }
-    .smc-logo-box img { height: 38px; width: auto; display: block; }
-
-    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
-    .badge-red {
-      background: rgba(220, 38, 38, 0.22);
-      border: 1px solid var(--red-bright);
-      color: #fca5a5;
-      font-size: 0.7rem;
+    .smc-logo-box img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+    .brand-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+    .tag-eeci {
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid #3b82f6;
+      color: #93c5fd;
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 2px 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      padding: 2px 9px;
+      border-radius: 2px;
     }
-    .badge-sync {
-      background: #171115;
-      border: 1px solid var(--line-bright);
-      color: #e4e4e7;
-      font-size: 0.7rem;
-      padding: 2px 8px;
+    .tag-sync {
+      background: #162033;
+      border: 1px solid var(--border-bright);
+      color: #cbd5e1;
+      font-size: 0.72rem;
+      padding: 2px 9px;
+      border-radius: 2px;
     }
+    h1 { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.2px; }
+    .sub { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
 
-    h1 { font-size: 1.28rem; font-weight: 700; }
-    .sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
-
-    .action-cell {
-      padding: 18px 20px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      background-image: radial-gradient(rgba(239, 68, 68, 0.14) 1px, transparent 1px);
-      background-size: 10px 10px;
-    }
-
+    .action-bar { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn {
-      background: #181014;
-      border: 1px solid var(--line-bright);
+      background: #161f30;
+      border: 1px solid var(--border-bright);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 500;
       padding: 8px 14px;
+      border-radius: 3px;
       cursor: pointer;
       transition: 0.15s;
+      white-space: nowrap;
     }
-    .btn:hover { background: #26161d; border-color: #f87171; }
+    .btn:hover { background: #1f2b42; border-color: #64748b; }
     .btn-primary {
       background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
-      border-color: #f87171;
+      border-color: #ef4444;
       color: #fff;
       font-weight: 600;
-      box-shadow: 0 0 18px var(--red-glow);
+      box-shadow: 0 0 16px rgba(220, 38, 38, 0.35);
     }
     .btn-primary:hover { background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); }
 
-    /* Meta + KPI Grid */
-    .meta-grid {
+    /* Meta + Live KPI Strip */
+    .control-strip {
       display: grid;
-      grid-template-columns: 1.1fr 0.85fr 1fr 1.15fr;
-      border-bottom: 1px solid var(--line-bright);
-      background: var(--bg-surface);
+      grid-template-columns: 170px 210px 1fr 250px;
+      gap: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      align-items: center;
     }
-    @media (max-width: 1024px) { .meta-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 640px) { .meta-grid { grid-template-columns: 1fr; } }
-
-    .meta-cell {
-      padding: 12px 14px;
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .meta-cell:last-child { border-right: none; }
+    @media (max-width: 1024px) { .control-strip { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .control-strip { grid-template-columns: 1fr; } }
 
     .field > label {
       display: block;
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       color: var(--muted);
       margin-bottom: 6px;
       font-weight: 500;
     }
     input[type="text"], input[type="date"], textarea {
       width: 100%;
-      background: #090607;
-      border: 1px solid var(--line-bright);
+      background: #080c14;
+      border: 1px solid var(--border-bright);
       color: var(--text);
       font-family: inherit;
       font-size: 0.84rem;
       padding: 7px 10px;
+      border-radius: 3px;
       height: 36px;
     }
     input[type="text"]:focus, input[type="date"]:focus, textarea:focus {
       outline: none;
-      border-color: var(--red-bright);
+      border-color: #3b82f6;
     }
     textarea { height: auto; resize: vertical; }
 
-    .kpi-grid {
+    .freq-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .freq-pill {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      line-height: 1;
+      background: var(--bg-row);
+      border: 1px solid var(--border);
+      padding: 0 12px;
+      height: 36px;
+      border-radius: 3px;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .freq-pill input[type="radio"] {
+      display: block;
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      accent-color: #3b82f6;
+      cursor: pointer;
+    }
+    .freq-pill:has(input:checked) {
+      border-color: #3b82f6;
+      background: rgba(37, 99, 235, 0.22);
+      color: #fff;
+    }
+    #freqOther {
+      width: 150px;
+      height: 36px;
+      display: none;
+    }
+    #freqOther.show { display: inline-block; }
+
+    .mini-kpi-group {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--line-bright);
-      background: #090607;
+      gap: 6px;
     }
-    .kpi-box {
+    .mini-kpi {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 3px;
       padding: 5px 8px;
       text-align: center;
-      border-right: 1px solid var(--line);
     }
-    .kpi-box:last-child { border-right: none; }
-    .kpi-box .v { font-size: 1.05rem; font-weight: 700; line-height: 1.2; }
-    .kpi-box .l { font-size: 0.68rem; color: var(--muted); }
-    .kpi-box.ok .v { color: #34d399; }
-    .kpi-box.ng .v { color: #f87171; }
+    .mini-kpi .v { font-size: 1.05rem; font-weight: 700; line-height: 1.2; }
+    .mini-kpi .l { font-size: 0.68rem; color: var(--muted); }
+    .mini-kpi.ok .v { color: #34d399; }
+    .mini-kpi.ng .v { color: #f87171; }
 
-    /* Sequential Stack 1 -> 6 */
+    /* Single-Column Sequential Stack (1 -> 8) */
     .sections-stack {
       display: flex;
       flex-direction: column;
+      gap: 14px;
+      margin-bottom: 16px;
     }
-
-    .sec-block {
-      border-bottom: 1px solid var(--line-bright);
-      background: var(--bg-card);
+    .sec-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
     }
-
     .sec-head {
+      background: linear-gradient(90deg, rgba(220,38,38,0.18) 0%, #141c2b 55%, rgba(37,99,235,0.16) 100%);
       padding: 11px 16px;
-      border-bottom: 1px solid var(--line-bright);
-      background:
-        linear-gradient(90deg, rgba(220, 38, 38, 0.22) 0%, rgba(24, 15, 19, 0.95) 55%, rgba(29, 78, 216, 0.14) 100%),
-        radial-gradient(rgba(248, 113, 113, 0.14) 1px, transparent 1px);
-      background-size: 100% 100%, 10px 10px;
+      border-bottom: 1px solid var(--border-bright);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
-
-    .sec-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 600;
-      font-size: 0.94rem;
-    }
-
+    .sec-title-wrap { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.94rem; }
     .sec-num {
       background: var(--red);
       color: #fff;
-      font-family: 'JetBrains Mono', monospace;
       font-size: 0.74rem;
       font-weight: 700;
       padding: 2px 8px;
-      border: 1px solid #f87171;
+      border-radius: 2px;
     }
-
     .sec-count {
-      font-size: 0.73rem;
-      color: #fca5a5;
-      background: #12090c;
-      border: 1px solid var(--line-bright);
+      font-size: 0.74rem;
+      color: var(--muted);
+      background: #0b1019;
+      border: 1px solid var(--border);
       padding: 2px 9px;
+      border-radius: 2px;
     }
-
     .item-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
       padding: 10px 16px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid rgba(38, 50, 71, 0.65);
       font-size: 0.88rem;
       transition: background 0.12s;
-      flex-wrap: wrap;
     }
-    .item-row:last-child { border-bottom: none; }
     .item-row:hover { background: var(--bg-row-hover); }
-
-    .item-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-left: auto;
+    .item-row:last-child { border-bottom: none; }
+    .item-info { display: flex; flex-direction: column; gap: 3px; }
+    .item-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .item-seq {
+      font-size: 0.72rem;
+      color: #93c5fd;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 1px 6px;
+      border-radius: 2px;
+      font-weight: 600;
     }
-
-    .inline-input-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #0d080a;
-      border: 1px solid var(--line-bright);
-      padding: 2px 8px;
-    }
-    .inline-input-wrap label {
-      font-size: 0.74rem;
-      color: #fca5a5;
-      white-space: nowrap;
-    }
-    .inline-input-wrap input {
-      width: 130px;
-      height: 28px;
-      padding: 3px 8px;
-      font-size: 0.8rem;
-      border: 1px solid var(--line);
-      background: #090607;
-    }
+    .item-comp { font-weight: 600; color: var(--text); }
+    .item-desc { color: #cbd5e1; font-size: 0.84rem; }
+    .item-method { color: var(--muted); font-size: 0.76rem; }
 
     .choice-group { display: flex; gap: 8px; flex-shrink: 0; }
     .choice-btn {
       min-width: 74px;
-      border: 1px solid var(--line-bright);
-      background: #0b0709;
+      border: 1px solid var(--border-bright);
+      background: #090d16;
       color: var(--muted);
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 600;
       padding: 6px 12px;
+      border-radius: 3px;
       cursor: pointer;
       transition: 0.15s;
     }
-    .choice-btn:hover { border-color: #f87171; color: #fff; }
+    .choice-btn:hover { border-color: #94a3b8; color: #fff; }
     .choice-btn.ok.active {
       background: rgba(16, 185, 129, 0.22);
       border-color: var(--green);
       color: #6ee7b7;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
     }
     .choice-btn.ng.active {
-      background: rgba(220, 38, 38, 0.3);
-      border-color: var(--red-bright);
+      background: rgba(220, 38, 38, 0.28);
+      border-color: var(--red);
       color: #fca5a5;
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.25);
     }
 
-    .burnin-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px dashed var(--line-bright);
-      background: #0d080a;
+    @media (max-width: 720px) {
+      .item-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .choice-group { width: 100%; }
+      .choice-btn { flex: 1; }
     }
-    @media (max-width: 720px) { .burnin-grid { grid-template-columns: 1fr; } }
-    .burnin-cell {
-      padding: 12px 14px;
-      border-right: 1px solid var(--line);
-    }
-    .burnin-cell:last-child { border-right: none; }
 
-    /* Bottom Panels */
-    .bottom-block {
+    /* Bottom Remark & History */
+    .bottom-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
       padding: 16px 18px;
-      border-bottom: 1px solid var(--line-bright);
-      background: var(--bg-surface);
+      margin-bottom: 16px;
     }
-    .bottom-block:last-child { border-bottom: none; }
-
-    .block-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--line);
-    }
-    .block-head h2 { font-size: 0.96rem; font-weight: 600; }
-
-    .sign-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 12px;
-    }
-    @media (max-width: 640px) { .sign-grid { grid-template-columns: 1fr; } }
-
-    .block-footer {
+    .panel-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 14px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-header h2 { font-size: 0.96rem; font-weight: 600; }
+
+    .history-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      width: 250px !important;
+      height: 34px !important;
+      padding: 5px 10px !important;
+      font-size: 0.8rem !important;
+    }
+    @media (max-width: 640px) { .search-box { width: 100% !important; } }
+    .filter-count {
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding: 0 4px;
+      white-space: nowrap;
     }
 
+    .remark-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-    th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
-    th { background: #190e13; color: #fecaca; font-weight: 600; }
-    tr:hover td { background: rgba(220, 38, 38, 0.06); }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #141c2b; color: #cbd5e1; font-weight: 600; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .empty-row { text-align: center; color: var(--muted); padding: 16px; }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="pattern-band" aria-hidden="true">
-      <span>// ISMART_OEE_BOX_QC_MATRIX_01 // RED_GRID_PROTOCOL</span>
-      <span>010101 // BURN_IN // MODBUS_TCP_RTU // 010101</span>
-    </div>
-
-    <div class="top-grid">
-      <div class="brand-cell">
+    <!-- Top Header -->
+    <div class="top-banner">
+      <div class="brand-lockup">
         <div class="smc-logo-box" id="smcLogoBox">
           <img src="cropped-SMC-logo.png" alt="SMC a member of EECi ARIPOLIS" onerror="document.getElementById('smcLogoBox').style.display='none'">
         </div>
         <div>
-          <div class="badges">
-            <span class="badge-red">SMC | iSmart OEE BOX TESTBED</span>
-            <span class="badge-sync" id="syncBadge">Google Sheets: พร้อมบันทึก</span>
+          <div class="brand-row">
+            <span class="tag-eeci">Station iSmart OEE</span>
+            <span class="tag-sync" id="syncBadge">พร้อมบันทึก</span>
           </div>
-          <h1>แบบฟอร์มตรวจสอบกล่อง iSmart OEE</h1>
-          <p class="sub">SMC | TESTBED • a member of EECI ARIPOLIS • Equipment Inspection Record</p>
+          <h1>แบบตรวจสอบและบำรุงรักษา Station iSmart OEE</h1>
+
         </div>
       </div>
-      <div class="action-cell">
-        <button class="btn" type="button" onclick="markAllOK()">ติ๊ก "ปกติ" ทั้งหมด</button>
+      <div class="action-bar">
+        <button class="btn" type="button" onclick="markAllOK()">เลือก "ปกติ" ทั้งหมด</button>
         <button class="btn" type="button" onclick="clearForm()">ล้างค่า</button>
-        <button class="btn btn-primary" type="button" onclick="submitChecksheet()">บันทึกผลลง Google Sheets</button>
+        <button class="btn btn-primary" type="button" onclick="submitChecksheet()">บันทึกผล</button>
       </div>
     </div>
 
-    <div class="meta-grid">
-      <div class="meta-cell field">
-        <label for="boxCode">หมายเลข/รหัสกล่อง</label>
-        <input type="text" id="boxCode" placeholder="ระบุหมายเลขหรือรหัสกล่อง iSmart OEE">
-      </div>
-      <div class="meta-cell field">
-        <label for="checkDate">วันที่ตรวจสอบ</label>
+    <!-- Metadata & Live Counter Strip -->
+    <div class="control-strip">
+      <div class="field">
+        <label>วันที่ตรวจสอบ</label>
         <input type="date" id="checkDate">
       </div>
-      <div class="meta-cell field">
-        <label for="inspector">ผู้ตรวจสอบ</label>
+      <div class="field">
+        <label>ผู้ตรวจสอบ</label>
         <input type="text" id="inspector" placeholder="ระบุชื่อผู้ตรวจสอบ">
       </div>
-      <div class="meta-cell field">
+      <div class="field">
+        <label>รอบการตรวจ</label>
+        <div class="freq-row">
+          <label class="freq-pill"><input type="radio" name="freq" value="ประจำวัน" checked onchange="toggleOtherInput()"> ประจำวัน</label>
+          <label class="freq-pill"><input type="radio" name="freq" value="ประจำสัปดาห์" onchange="toggleOtherInput()"> ประจำสัปดาห์</label>
+          <label class="freq-pill"><input type="radio" name="freq" value="ประจำเดือน" onchange="toggleOtherInput()"> ประจำเดือน</label>
+          <label class="freq-pill"><input type="radio" name="freq" value="อื่น ๆ" onchange="toggleOtherInput()"> อื่น ๆ</label>
+          <input type="text" id="freqOther" placeholder="ระบุรอบการตรวจ...">
+        </div>
+      </div>
+      <div class="field">
         <label>สรุปผลการตรวจสอบ (รายการ)</label>
-        <div class="kpi-grid">
-          <div class="kpi-box"><div class="v" id="sumTotal">16</div><div class="l">ทั้งหมด</div></div>
-          <div class="kpi-box ok"><div class="v" id="sumOk">0</div><div class="l">ผ่าน</div></div>
-          <div class="kpi-box ng"><div class="v" id="sumNg">0</div><div class="l">ไม่ผ่าน</div></div>
+        <div class="mini-kpi-group">
+          <div class="mini-kpi"><div class="v" id="sumTotal">32</div><div class="l">ทั้งหมด</div></div>
+          <div class="mini-kpi ok"><div class="v" id="sumOk">0</div><div class="l">ปกติ</div></div>
+          <div class="mini-kpi ng"><div class="v" id="sumNg">0</div><div class="l">ผิดปกติ</div></div>
         </div>
       </div>
     </div>
 
+    <!-- Sequential Checksheet 1 -> 8 -->
     <div class="sections-stack" id="sectionsStack"></div>
 
-    <div class="bottom-block">
-      <div class="block-head">
-        <h2>รายการที่ต้องแก้ไข/ติดตาม และผู้รับผิดชอบ</h2>
-        <span style="font-size:0.76rem; color:var(--muted);">กรอกรายละเอียดเมื่อพบรายการไม่ผ่านหรือมีการติดตามผล</span>
+    <!-- Remark & Submit -->
+    <div class="bottom-panel">
+      <div class="panel-header">
+        <h2>บันทึกผลและการแก้ไข / รายการที่ต้องติดตาม (ถ้ามี)</h2>
+        <span style="font-size:0.76rem; color:var(--muted);">กรอกรายละเอียดเมื่อพบรายการผิดปกติหรือมีการปรับแก้หน้างาน</span>
       </div>
-      <textarea id="remark" rows="2" placeholder="บันทึกรายการที่ต้องแก้ไข/ติดตาม ปัญหา และแนวทางแก้ไข..."></textarea>
-      <div class="sign-grid">
-        <div class="field">
-          <label for="signerInspector">ลงชื่อผู้ตรวจสอบ</label>
-          <input type="text" id="signerInspector" placeholder="ระบุชื่อผู้ตรวจสอบ">
-        </div>
-        <div class="field">
-          <label for="signerApprover">ลงชื่อผู้รับทราบ</label>
-          <input type="text" id="signerApprover" placeholder="ระบุชื่อผู้รับทราบ">
-        </div>
-      </div>
-      <div class="block-footer">
-        <span style="font-size:0.78rem; color:var(--muted);">* ข้อมูลจะถูกบันทึกเข้าแท็บ <strong>oee_box_qc_logs</strong> บน Google Sheets อัตโนมัติ</span>
-        <button class="btn btn-primary" type="button" onclick="submitChecksheet()">บันทึกผลลง Google Sheets</button>
+      <textarea id="remark" rows="2" placeholder="บันทึกรายการที่พบความผิดปกติ สาเหตุ การแก้ไข และรายการที่ต้องติดตาม/ดำเนินการต่อ..."></textarea>
+      <div class="remark-footer">
+        <span style="font-size:0.78rem; color:var(--muted);">* บันทึกข้อมูลการตรวจสอบ <strong>Station iSmart OEE</strong></span>
+        <button class="btn btn-primary" type="button" onclick="submitChecksheet()">บันทึกผล</button>
       </div>
     </div>
 
-    <div class="bottom-block">
-      <div class="block-head">
-        <h2>ประวัติการบันทึกผลการตรวจสอบกล่อง iSmart OEE (Equipment Inspection Record)</h2>
-        <button class="btn" type="button" onclick="loadHistory()">รีเฟรชประวัติ</button>
+    <!-- History Log -->
+    <div class="bottom-panel">
+      <div class="panel-header">
+        <h2>ประวัติการบันทึกผลการตรวจสอบ (Equipment Inspection Record)</h2>
+        <div class="history-toolbar">
+          <input
+            type="text"
+            id="historySearch"
+            class="search-box"
+            placeholder="ค้นหาวันที่, ผู้ตรวจ, รอบการตรวจ, หมายเหตุ..."
+            oninput="applyHistoryFilter()"
+          />
+          <button class="btn" type="button" onclick="clearSearch()">ล้างคำค้น</button>
+          <button class="btn" type="button" onclick="loadHistory()">รีเฟรชประวัติ</button>
+          <span class="filter-count" id="historyCount">0 รายการ</span>
+        </div>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>วันที่ตรวจ</th>
-              <th>หมายเลข/รหัสกล่อง</th>
-              <th>ไฟทดสอบ</th>
               <th>ผู้ตรวจสอบ</th>
+              <th>รอบการตรวจ</th>
               <th>รวม</th>
-              <th>ผ่าน</th>
-              <th>ไม่ผ่าน</th>
-              <th>Burn-in</th>
-              <th>รายการที่ต้องแก้ไข/ติดตาม</th>
+              <th>ปกติ</th>
+              <th>ผิดปกติ</th>
+              <th>บันทึกผลและการแก้ไข</th>
             </tr>
           </thead>
           <tbody id="historyBody"></tbody>
@@ -483,188 +478,149 @@
   </div>
 
 <script>
-const OEE_BOX_GAS_URL = 'https://script.google.com/macros/s/AKfycbwdp2q6aVfODW-K6XyL9OK2y5be4FTU4XjdEvS83oCo0--WP72Zgg2MuY4G-g2Jtloz/exec';
-const LOCAL_KEY = 'ismart_oee_box_qc_v1';
+const OEE_GAS_URL = '';
+const LOCAL_KEY = 'ismart_oee_checksheet_v1';
 
 const ALL_SECTIONS = [
   {
     idx: 0, num: '1',
-    title: 'การจ่ายไฟและการแสดงผล',
+    title: 'ระบบกลไกและชุดสายพานลำเลียง',
     items: [
-      'แหล่งจ่ายไฟและการเริ่มทำงาน (9-24 VDC)',
-      'Local Dashboard ผ่าน Micro HDMI'
+      { seq: 1, component: 'สายพานลำเลียง (Conveyor)', checkItem: 'ตรวจสอบสภาพสายพาน การสึกหรอ ความตึง และการเคลื่อนที่', method: 'ตรวจสอบด้วยสายตาและทดลองเดินระบบตามขั้นตอนปฏิบัติงาน' },
+      { seq: 2, component: 'รางเลื่อน/Linear Guide', checkItem: 'ตรวจสอบรางเลื่อน การยึดติด และการเคลื่อนที่', method: 'ทดลองเคลื่อนที่ สังเกตการติดขัดหรือเสียงผิดปกติ' },
+      { seq: 3, component: 'ชุดจับยึด/แท่นวางชิ้นงาน', checkItem: 'ตรวจสอบความแน่น ตำแหน่ง และสภาพชิ้นส่วน', method: 'ตรวจสอบด้วยสายตาและทดสอบการทำงาน' },
+      { seq: 4, component: 'ชุดขับเคลื่อน/มอเตอร์ (ถ้ามี)', checkItem: 'ตรวจสอบการทำงานและเสียงหรือความร้อนผิดปกติ', method: 'สังเกตขณะเดินระบบ โดยไม่สัมผัสชิ้นส่วนที่กำลังเคลื่อนที่' },
+      { seq: 5, component: 'โครงสร้างและจุดยึด', checkItem: 'ตรวจสอบนอต จุดยึด และโครงสร้างไม่หลวม', method: 'ตรวจสอบด้วยสายตาและเครื่องมือที่เหมาะสมเมื่อได้รับอนุญาต' }
     ]
   },
   {
     idx: 1, num: '2',
-    title: 'การเชื่อมต่อเครือข่ายและ Dashboard',
+    title: 'ระบบตรวจจับและเซนเซอร์',
     items: [
-      'LAN',
-      'Wi-Fi',
-      'Remote Local Dashboard และ Grafana Dashboard',
-      'การเปิด-ปิด Grafana Dashboard'
+      { seq: 6, component: 'Sensor ตรวจจับชิ้นงาน', checkItem: 'ตรวจสอบตำแหน่งติดตั้ง ความแน่น และสภาพภายนอก', method: 'ตรวจสอบตำแหน่งและทดสอบการตรวจจับชิ้นงาน' },
+      { seq: 7, component: 'Sensor / Proximity Sensor อื่น ๆ', checkItem: 'ตรวจสอบการตอบสนองตามหน้าที่ของเซนเซอร์', method: 'ทดสอบตามขั้นตอนการทำงานของสถานี' },
+      { seq: 8, component: 'สายสัญญาณเซนเซอร์', checkItem: 'ตรวจสอบสาย ขั้วต่อ และร่องรอยการชำรุด', method: 'ตรวจสอบด้วยสายตาและทดสอบสัญญาณ' }
     ]
   },
   {
     idx: 2, num: '3',
-    title: 'Firmware และการรับส่งข้อมูล',
+    title: 'ระบบควบคุมและอุปกรณ์ควบคุม',
     items: [
-      'สถานะ Firmware',
-      'FTP Connection',
-      'SMS iSmart OEE'
+      { seq: 9, component: 'PLC', checkItem: 'ตรวจสอบไฟแสดงสถานะและสถานะการทำงาน', method: 'ตรวจสอบไฟสถานะและสถานะ PLC ผ่านวิธีที่ผู้ดูแลระบบอนุญาต' },
+      { seq: 10, component: 'Terminal Block', checkItem: 'ตรวจสอบจุดต่อสายและสภาพขั้วต่อ', method: 'ตรวจสอบด้วยสายตา; ตรวจความแน่นเมื่อปิดแหล่งจ่ายและได้รับอนุญาต' },
+      { seq: 11, component: 'รีเลย์/อุปกรณ์ควบคุม', checkItem: 'ตรวจสอบสภาพและการตอบสนองของอุปกรณ์', method: 'ตรวจสอบไฟแสดงสถานะและทดสอบตามขั้นตอน' },
+      { seq: 12, component: 'ปุ่มควบคุม/สวิตช์', checkItem: 'ตรวจสอบปุ่ม Start/Stop และสวิตช์ที่เกี่ยวข้อง', method: 'ทดสอบการตอบสนองตามขั้นตอนการใช้งาน' }
     ]
   },
   {
     idx: 3, num: '4',
-    title: 'การทดสอบ Sensor Input และสัญญาณ',
+    title: 'ระบบไฟฟ้าและแหล่งจ่ายไฟ',
     items: [
-      'การสื่อสารกับ Arduino ผ่าน RS232',
-      'ไฟแสดงสถานะ DI',
-      'สถานะเครื่องจักรและ Event',
-      'ข้อมูล Product OK/NG และปุ่ม INP6-INP9'
+      { seq: 13, component: 'Power Supply', checkItem: 'ตรวจสอบไฟแสดงสถานะและความพร้อมใช้งาน', method: 'ตรวจสอบไฟสถานะและค่าทางไฟฟ้าโดยผู้มีความรู้' },
+      { seq: 14, component: 'สายไฟและสายจ่ายกำลัง', checkItem: 'ตรวจสอบฉนวน รอยชำรุด และการจัดเก็บสาย', method: 'ตรวจสอบด้วยสายตา โดยไม่สัมผัสส่วนที่มีไฟ' },
+      { seq: 15, component: 'อุปกรณ์ป้องกัน/เบรกเกอร์', checkItem: 'ตรวจสอบสภาพภายนอกและสถานะอุปกรณ์', method: 'ตรวจสอบตำแหน่งและสถานะ โดยไม่ปรับตั้งหากไม่ได้รับอนุญาต' }
     ]
   },
   {
     idx: 4, num: '5',
-    title: 'การสื่อสาร Modbus และการปิดระบบ',
+    title: 'ระบบสื่อสารและเครือข่าย',
     items: [
-      'Modbus TCP',
-      'Modbus RS485',
-      'การปิดกล่อง iSmart OEE'
+      { seq: 16, component: 'สาย LAN / Ethernet', checkItem: 'ตรวจสอบสายและหัวต่อ ไม่มีรอยชำรุดหรือหลวม', method: 'ตรวจสอบด้วยสายตาและทดสอบการเชื่อมต่อ' },
+      { seq: 17, component: 'Switch / อุปกรณ์เครือข่าย (ถ้ามี)', checkItem: 'ตรวจสอบไฟสถานะและการเชื่อมต่อ', method: 'ตรวจสอบไฟ Link/Activity และทดสอบสื่อสาร' },
+      { seq: 18, component: 'การสื่อสาร PLC กับระบบ OEE', checkItem: 'ตรวจสอบการรับส่งข้อมูลระหว่างอุปกรณ์', method: 'ตรวจสอบสถานะการเชื่อมต่อและค่าข้อมูลที่รับได้' }
     ]
   },
   {
     idx: 5, num: '6',
-    title: 'การทดสอบการทำงานต่อเนื่อง (Burn-in Test)',
-    hasBurnin: true,
+    title: 'ระบบแสดงสถานะและ Dashboard',
     items: [
-      'กล่อง iSmart OEE และระบบที่เกี่ยวข้อง'
+      { seq: 19, component: 'Monitor / จอแสดงผล', checkItem: 'ตรวจสอบภาพ ความชัดเจน และการแสดงผล', method: 'เปิดใช้งานและตรวจสอบการแสดงผล' },
+      { seq: 20, component: 'Tower Light', checkItem: 'ทดสอบไฟแสดงสถานะแต่ละสีตามการทำงาน', method: 'ทดสอบแต่ละสถานะตามขั้นตอนที่กำหนด' },
+      { seq: 21, component: 'หน้าจอแสดงผลการผลิต', checkItem: 'ตรวจสอบ Actual, Target, Diff, Good, NG และข้อมูลที่เกี่ยวข้อง', method: 'เปรียบเทียบค่าบนหน้าจอกับสถานะ/ข้อมูลต้นทาง' },
+      { seq: 22, component: 'ข้อมูลเวลาและสถานะ', checkItem: 'ตรวจสอบวันที่ เวลา และสถานะการทำงาน', method: 'เปรียบเทียบกับเวลาปัจจุบันและสถานะจริง' }
+    ]
+  },
+  {
+    idx: 6, num: '7',
+    title: 'ระบบประมวลผลและคำนวณ OEE',
+    items: [
+      { seq: 23, component: 'ข้อมูล Good / Reject', checkItem: 'ตรวจสอบการนับและบันทึกจำนวนชิ้นงานดีและชิ้นงานเสีย', method: 'เปรียบเทียบกับจำนวนชิ้นงานจากกระบวนการ' },
+      { seq: 24, component: 'Operating Time', checkItem: 'ตรวจสอบการบันทึกเวลาการทำงาน', method: 'ทวนสอบกับช่วงเวลาที่สถานีทำงาน' },
+      { seq: 25, component: 'Downtime', checkItem: 'ตรวจสอบการบันทึกเวลาหยุดและสาเหตุการหยุด', method: 'ทวนสอบกับเหตุการณ์หยุดที่เกิดขึ้น' },
+      { seq: 26, component: 'Availability (A)', checkItem: 'ตรวจสอบค่าที่คำนวณและแสดงผล', method: 'ทวนสอบกับข้อมูลเวลาที่ใช้คำนวณ' },
+      { seq: 27, component: 'Performance (P)', checkItem: 'ตรวจสอบค่าที่คำนวณและแสดงผล', method: 'ทวนสอบกับข้อมูลเวลา/จำนวนการผลิตที่ใช้คำนวณ' },
+      { seq: 28, component: 'Quality (Q)', checkItem: 'ตรวจสอบค่าที่คำนวณและแสดงผล', method: 'ทวนสอบกับข้อมูล Good และ Reject' },
+      { seq: 29, component: 'OEE', checkItem: 'ตรวจสอบค่าประสิทธิผลโดยรวมที่แสดงผล', method: 'ทวนสอบจากค่า A, P และ Q ตามสูตรที่ระบบใช้งาน' },
+      { seq: 30, component: 'การจัดเก็บข้อมูล', checkItem: 'ตรวจสอบข้อมูลต่อเนื่อง ไม่สูญหายหรือซ้ำผิดปกติ', method: 'ตรวจสอบข้อมูลย้อนหลังและเวลาในการบันทึก' }
+    ]
+  },
+  {
+    idx: 7, num: '8',
+    title: 'การทดสอบหลังตรวจสอบและบำรุงรักษา',
+    items: [
+      { seq: 31, component: 'การทดสอบการทำงานรวม', checkItem: 'ทดสอบการทำงานของสถานีหลังการตรวจสอบหรือแก้ไข', method: 'ทดลองเดินระบบตามขั้นตอนและตรวจสอบผลการทำงาน' },
+      { seq: 32, component: 'การบันทึกผลการดำเนินงาน', checkItem: 'บันทึกปัญหา สาเหตุ การแก้ไข และผลทดสอบ', method: 'ตรวจสอบความครบถ้วนของบันทึกและหลักฐาน' }
     ]
   }
 ];
 
-const ALL_ITEMS = ALL_SECTIONS.flatMap(function(s) {
-  return s.items.map(function(name, iIdx) {
-    return { key: s.idx + '_' + iIdx, name: name };
-  });
-});
+const ALL_ITEMS = ALL_SECTIONS.flatMap(s =>
+  s.items.map((item, iIdx) => ({
+    key: `${s.idx}_${iIdx}`,
+    seq: item.seq,
+    component: item.component,
+    checkItem: item.checkItem,
+    method: item.method
+  }))
+);
 
 let answers = {};
-let metaDraft = {
-  box_code: '',
-  power_voltage: '',
-  inspector: '',
-  signer_inspector: '',
-  signer_approver: '',
-  burnin_start: '',
-  burnin_end: '',
-  burnin_duration: '',
-  remark: ''
-};
+let allHistoryLogs = [];
 
-function syncMetaFromDOM() {
-  const mapIds = [
-    ['boxCode', 'box_code'],
-    ['powerVoltage', 'power_voltage'],
-    ['inspector', 'inspector'],
-    ['signerInspector', 'signer_inspector'],
-    ['signerApprover', 'signer_approver'],
-    ['burninStart', 'burnin_start'],
-    ['burninEnd', 'burnin_end'],
-    ['burninDuration', 'burnin_duration'],
-    ['remark', 'remark']
-  ];
-  mapIds.forEach(function(pair) {
-    const el = document.getElementById(pair[0]);
-    if (el) metaDraft[pair[1]] = el.value;
-  });
-}
-
-function restoreMetaToDOM() {
-  const mapIds = [
-    ['boxCode', 'box_code'],
-    ['powerVoltage', 'power_voltage'],
-    ['inspector', 'inspector'],
-    ['signerInspector', 'signer_inspector'],
-    ['signerApprover', 'signer_approver'],
-    ['burninStart', 'burnin_start'],
-    ['burninEnd', 'burnin_end'],
-    ['burninDuration', 'burnin_duration'],
-    ['remark', 'remark']
-  ];
-  mapIds.forEach(function(pair) {
-    const el = document.getElementById(pair[0]);
-    if (el) el.value = metaDraft[pair[1]];
-  });
+function renderSectionCard(sec) {
+  return `
+    <div class="sec-card">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-num">${sec.num}</span>
+          <span>${sec.title}</span>
+        </div>
+        <span class="sec-count">${sec.items.length} รายการ</span>
+      </div>
+      ${sec.items.map((item, iIdx) => {
+        const key = `${sec.idx}_${iIdx}`;
+        const val = answers[key] || '';
+        return `
+          <div class="item-row">
+            <div class="item-info">
+              <div class="item-main">
+                <span class="item-seq">#${item.seq}</span>
+                <span class="item-comp">${item.component}</span>
+                <span class="item-desc">— ${item.checkItem}</span>
+              </div>
+              <span class="item-method">เกณฑ์/วิธี: ${item.method}</span>
+            </div>
+            <div class="choice-group">
+              <button type="button" class="choice-btn ok ${val === 'ปกติ' ? 'active' : ''}" onclick="setChoice('${key}', 'ปกติ')">ปกติ</button>
+              <button type="button" class="choice-btn ng ${val === 'ผิดปกติ' ? 'active' : ''}" onclick="setChoice('${key}', 'ผิดปกติ')">ผิดปกติ</button>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
 }
 
 function renderSections() {
-  syncMetaFromDOM();
-  const stack = document.getElementById('sectionsStack');
-  if (!stack) return;
-  stack.innerHTML = ALL_SECTIONS.map(function(sec) {
-    const rowsHtml = sec.items.map(function(name, iIdx) {
-      const key = sec.idx + '_' + iIdx;
-      const val = answers[key] || '';
-      const extraInput = key === '0_0'
-        ? '<div class="inline-input-wrap">' +
-            '<label for="powerVoltage">ไฟทดสอบ:</label>' +
-            '<input type="text" id="powerVoltage" list="voltagePresets" placeholder="เช่น 24 V / 12 V">' +
-            '<datalist id="voltagePresets">' +
-              '<option value="24 VDC">' +
-              '<option value="12 VDC">' +
-              '<option value="9 VDC">' +
-            '</datalist>' +
-          '</div>'
-        : '';
-
-      return (
-        '<div class="item-row">' +
-          '<span>' + name + '</span>' +
-          '<div class="item-controls">' +
-            extraInput +
-            '<div class="choice-group">' +
-              '<button type="button" class="choice-btn ok ' + (val === 'ปกติ' ? 'active' : '') + '" onclick="setChoice(\'' + key + '\', \'ปกติ\')">ปกติ</button>' +
-              '<button type="button" class="choice-btn ng ' + (val === 'ผิดปกติ' ? 'active' : '') + '" onclick="setChoice(\'' + key + '\', \'ผิดปกติ\')">ผิดปกติ</button>' +
-            '</div>' +
-          '</div>' +
-        '</div>'
-      );
-    }).join('');
-
-    const burninHtml = sec.hasBurnin ? (
-      '<div class="burnin-grid">' +
-        '<div class="burnin-cell field">' +
-          '<label for="burninStart">เริ่มวันที่ / เวลา</label>' +
-          '<input type="text" id="burninStart" placeholder="เช่น 27/11/2026 09:00">' +
-        '</div>' +
-        '<div class="burnin-cell field">' +
-          '<label for="burninEnd">สิ้นสุดวันที่ / เวลา</label>' +
-          '<input type="text" id="burninEnd" placeholder="เช่น 28/11/2026 09:00">' +
-        '</div>' +
-        '<div class="burnin-cell field">' +
-          '<label for="burninDuration">รวมระยะเวลา</label>' +
-          '<input type="text" id="burninDuration" placeholder="เช่น 24 ชั่วโมง">' +
-        '</div>' +
-      '</div>'
-    ) : '';
-
-    return (
-      '<div class="sec-block">' +
-        '<div class="sec-head">' +
-          '<div class="sec-title-wrap">' +
-            '<span class="sec-num">' + sec.num + '</span>' +
-            '<span>' + sec.title + '</span>' +
-          '</div>' +
-          '<span class="sec-count">' + sec.items.length + ' รายการ</span>' +
-        '</div>' +
-        rowsHtml +
-        burninHtml +
-      '</div>'
-    );
-  }).join('');
-  restoreMetaToDOM();
+  document.getElementById('sectionsStack').innerHTML = ALL_SECTIONS.map(renderSectionCard).join('');
   updateSummary();
+}
+
+function toggleOtherInput() {
+  const isOther = document.querySelector('input[name="freq"]:checked')?.value === 'อื่น ๆ';
+  const input = document.getElementById('freqOther');
+  input.classList.toggle('show', isOther);
+  if (isOther) input.focus();
 }
 
 function setChoice(key, status) {
@@ -673,86 +629,70 @@ function setChoice(key, status) {
 }
 
 function markAllOK() {
-  ALL_ITEMS.forEach(function(item) { answers[item.key] = 'ปกติ'; });
+  ALL_ITEMS.forEach(item => { answers[item.key] = 'ปกติ'; });
   renderSections();
 }
 
 function clearForm() {
   answers = {};
-  metaDraft = {
-    box_code: '',
-    power_voltage: '',
-    inspector: '',
-    signer_inspector: '',
-    signer_approver: '',
-    burnin_start: '',
-    burnin_end: '',
-    burnin_duration: '',
-    remark: ''
-  };
-  restoreMetaToDOM();
+  document.getElementById('remark').value = '';
   renderSections();
 }
 
 function updateSummary() {
-  const vals = Object.values(answers);
-  const okCount = vals.filter(function(v) { return v === 'ปกติ'; }).length;
-  const ngCount = vals.filter(function(v) { return v === 'ผิดปกติ'; }).length;
+  const okCount = Object.values(answers).filter(v => v === 'ปกติ').length;
+  const ngCount = Object.values(answers).filter(v => v === 'ผิดปกติ').length;
   document.getElementById('sumTotal').textContent = ALL_ITEMS.length;
   document.getElementById('sumOk').textContent = okCount;
   document.getElementById('sumNg').textContent = ngCount;
 }
 
+function getFrequency() {
+  const picked = document.querySelector('input[name="freq"]:checked')?.value || 'ประจำวัน';
+  const extra = document.getElementById('freqOther').value.trim();
+  return picked === 'อื่น ๆ' && extra ? `อื่น ๆ (${extra})` : picked;
+}
+
 async function submitChecksheet() {
-  syncMetaFromDOM();
-  const vals = Object.values(answers);
-  const okCount = vals.filter(function(v) { return v === 'ปกติ'; }).length;
-  const ngCount = vals.filter(function(v) { return v === 'ผิดปกติ'; }).length;
-  const inspectorVal = metaDraft.signer_inspector.trim() || metaDraft.inspector.trim() || '-';
-  const voltageVal = metaDraft.power_voltage.trim();
-
-  const detailPayload = Object.assign({}, answers);
-  if (voltageVal) detailPayload.power_voltage = voltageVal;
-
+  const okCount = Object.values(answers).filter(v => v === 'ปกติ').length;
+  const ngCount = Object.values(answers).filter(v => v === 'ผิดปกติ').length;
   const record = {
+    station: 'Station iSmart OEE',
     check_date: document.getElementById('checkDate').value,
-    box_code: metaDraft.box_code.trim() || '-',
-    power_voltage: voltageVal || '-',
-    inspector: inspectorVal,
-    approver: metaDraft.signer_approver.trim() || '-',
-    burnin_start: metaDraft.burnin_start.trim(),
-    burnin_end: metaDraft.burnin_end.trim(),
-    burnin_duration: metaDraft.burnin_duration.trim(),
+    inspector: document.getElementById('inspector').value.trim() || '-',
+    frequency: getFrequency(),
     total_items: ALL_ITEMS.length,
     ok_count: okCount,
     ng_count: ngCount,
-    remark: metaDraft.remark.trim() || '-',
-    detail: detailPayload
+    remark: document.getElementById('remark').value.trim() || '-',
+    detail: answers
   };
 
   const localHistory = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]');
   localHistory.unshift(record);
   localStorage.setItem(LOCAL_KEY, JSON.stringify(localHistory));
-  renderHistory(localHistory);
+  allHistoryLogs = localHistory;
+  applyHistoryFilter();
 
-  if (!OEE_BOX_GAS_URL.startsWith('https://script.google.com/')) {
-    alert('บันทึกในเครื่องแล้ว (ยังไม่ได้ใส่ OEE_BOX_GAS_URL)');
+  const badge = document.getElementById('syncBadge');
+  if (!OEE_GAS_URL) {
+    badge.textContent = 'บันทึกในเครื่องแล้ว';
+    alert('บันทึกผลการตรวจสอบลงในเครื่องเรียบร้อยแล้วค่ะ');
     return;
   }
 
-  const badge = document.getElementById('syncBadge');
   badge.textContent = 'Google Sheets: กำลังบันทึก...';
   try {
-    const res = await fetch(OEE_BOX_GAS_URL, {
+    const res = await fetch(OEE_GAS_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(record)
     });
-    const out = await res.json().catch(function() { return { ok: res.ok }; });
+    const out = await res.json().catch(() => ({ ok: res.ok }));
     if (!res.ok || out.ok === false) throw new Error(out.error || 'บันทึกไม่สำเร็จ');
     badge.textContent = 'Google Sheets: บันทึกแล้ว';
     await loadHistory();
-    alert('บันทึกผลการตรวจสอบกล่อง iSmart OEE เรียบร้อยแล้วค่ะ');
+    alert('บันทึกผลการตรวจสอบเรียบร้อยแล้วค่ะ');
   } catch (err) {
     console.error(err);
     badge.textContent = 'บันทึกเฉพาะในเครื่อง';
@@ -760,46 +700,89 @@ async function submitChecksheet() {
   }
 }
 
-function formatBurnin(r) {
-  if (r.burnin_duration) return r.burnin_duration;
-  if (r.burnin_start || r.burnin_end) return (r.burnin_start || '-') + ' → ' + (r.burnin_end || '-');
-  return '-';
+function formatDateCell(val) {
+  if (!val) return '-';
+  const str = String(val);
+  if (/^\d{4}-\d{2}-\d{2}T/.test(str)) {
+    const d = new Date(str);
+    if (!isNaN(d.getTime())) {
+      return d.toLocaleDateString('th-TH', { year: 'numeric', month: '2-digit', day: '2-digit' });
+    }
+    return str.slice(0, 10);
+  }
+  return str;
 }
 
-function getVoltageDisplay(r) {
-  if (r.power_voltage && r.power_voltage !== '-') return r.power_voltage;
-  if (r.detail && r.detail.power_voltage) return r.detail.power_voltage;
-  return '-';
+function applyHistoryFilter() {
+  const qEl = document.getElementById('historySearch');
+  const q = (qEl ? qEl.value : '').trim().toLowerCase();
+
+  const filtered = (allHistoryLogs || []).filter(r => {
+    if (!q) return true;
+    const searchable = [
+      r.check_date,
+      formatDateCell(r.check_date),
+      r.inspector,
+      r.frequency,
+      r.remark
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+    return searchable.includes(q);
+  });
+
+  renderHistory(filtered, q.length > 0);
 }
 
-function renderHistory(list) {
+function clearSearch() {
+  const qEl = document.getElementById('historySearch');
+  if (qEl) qEl.value = '';
+  applyHistoryFilter();
+}
+
+function renderHistory(list, isFiltered = false) {
   const tbody = document.getElementById('historyBody');
-  tbody.innerHTML = (list || []).map(function(r) {
-    return (
-      '<tr>' +
-        '<td>' + (r.check_date || '-') + '</td>' +
-        '<td><strong>' + (r.box_code || '-') + '</strong></td>' +
-        '<td>' + getVoltageDisplay(r) + '</td>' +
-        '<td>' + (r.inspector || '-') + '</td>' +
-        '<td>' + (r.total_items != null ? r.total_items : ALL_ITEMS.length) + '</td>' +
-        '<td style="color:#34d399;font-weight:600;">' + (r.ok_count != null ? r.ok_count : 0) + '</td>' +
-        '<td style="color:#f87171;font-weight:600;">' + (r.ng_count != null ? r.ng_count : 0) + '</td>' +
-        '<td>' + formatBurnin(r) + '</td>' +
-        '<td>' + (r.remark || '-') + '</td>' +
-      '</tr>'
-    );
-  }).join('');
+  const countEl = document.getElementById('historyCount');
+  const rows = list || [];
+
+  if (countEl) {
+    countEl.textContent = isFiltered
+      ? `พบ ${rows.length} / ${(allHistoryLogs || []).length} รายการ`
+      : `${rows.length} รายการ`;
+  }
+
+  if (rows.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty-row">ไม่พบประวัติที่ตรงกับคำค้นหา</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td>${formatDateCell(r.check_date)}</td>
+      <td>${r.inspector || '-'}</td>
+      <td>${r.frequency || '-'}</td>
+      <td>${r.total_items ?? ALL_ITEMS.length}</td>
+      <td style="color:#34d399;font-weight:600;">${r.ok_count ?? 0}</td>
+      <td style="color:#f87171;font-weight:600;">${r.ng_count ?? 0}</td>
+      <td>${r.remark || '-'}</td>
+    </tr>
+  `).join('');
 }
 
 async function loadHistory() {
   const localHistory = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]');
-  renderHistory(localHistory);
-  if (!OEE_BOX_GAS_URL.startsWith('https://script.google.com/')) return;
+  allHistoryLogs = localHistory;
+  applyHistoryFilter();
+
+  if (!OEE_GAS_URL) return;
+
   try {
-    const res = await fetch(OEE_BOX_GAS_URL + '?t=' + Date.now(), { cache: 'no-store' });
+    const res = await fetch(`${OEE_GAS_URL}?t=${Date.now()}`, { cache: 'no-store' });
     const data = await res.json();
     if (data && Array.isArray(data.logs) && data.logs.length > 0) {
-      renderHistory(data.logs);
+      allHistoryLogs = data.logs;
+      applyHistoryFilter();
     }
   } catch (err) {
     console.error('โหลดประวัติไม่สำเร็จ:', err);
