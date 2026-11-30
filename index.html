@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>แบบตรวจสอบและบำรุงรักษา — Station iSmart OEE</title>
+  <title>แบบตรวจสอบและบำรุงรักษาอุปกรณ์ — Station iSmart OEE</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -266,20 +266,8 @@
     }
     .item-row:hover { background: var(--bg-row-hover); }
     .item-row:last-child { border-bottom: none; }
-    .item-info { display: flex; flex-direction: column; gap: 3px; }
-    .item-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .item-seq {
-      font-size: 0.72rem;
-      color: #93c5fd;
-      background: rgba(37, 99, 235, 0.16);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      padding: 1px 6px;
-      border-radius: 2px;
-      font-weight: 600;
-    }
-    .item-comp { font-weight: 600; color: var(--text); }
-    .item-desc { color: #cbd5e1; font-size: 0.84rem; }
-    .item-method { color: var(--muted); font-size: 0.76rem; }
+    .item-label { color: var(--text); }
+    .item-sub { color: var(--muted); font-size: 0.8rem; margin-left: 6px; }
 
     .choice-group { display: flex; gap: 8px; flex-shrink: 0; }
     .choice-btn {
@@ -310,7 +298,7 @@
     }
 
     @media (max-width: 720px) {
-      .item-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .item-row { flex-direction: column; align-items: flex-start; gap: 8px; }
       .choice-group { width: 100%; }
       .choice-btn { flex: 1; }
     }
@@ -384,8 +372,8 @@
             <span class="tag-eeci">Station iSmart OEE</span>
             <span class="tag-sync" id="syncBadge">พร้อมบันทึก</span>
           </div>
-          <h1>แบบตรวจสอบและบำรุงรักษา Station iSmart OEE</h1>
-
+          <h1>แบบตรวจสอบและบำรุงรักษาอุปกรณ์</h1>
+          
         </div>
       </div>
       <div class="action-bar">
@@ -431,10 +419,10 @@
     <!-- Remark & Submit -->
     <div class="bottom-panel">
       <div class="panel-header">
-        <h2>บันทึกผลและการแก้ไข / รายการที่ต้องติดตาม (ถ้ามี)</h2>
+        <h2>บันทึกผลและการแก้ไข (ถ้ามี)</h2>
         <span style="font-size:0.76rem; color:var(--muted);">กรอกรายละเอียดเมื่อพบรายการผิดปกติหรือมีการปรับแก้หน้างาน</span>
       </div>
-      <textarea id="remark" rows="2" placeholder="บันทึกรายการที่พบความผิดปกติ สาเหตุ การแก้ไข และรายการที่ต้องติดตาม/ดำเนินการต่อ..."></textarea>
+      <textarea id="remark" rows="2" placeholder="บันทึกรายการที่พบความผิดปกติ สาเหตุ และแนวทางแก้ไข..."></textarea>
       <div class="remark-footer">
         <span style="font-size:0.78rem; color:var(--muted);">* บันทึกข้อมูลการตรวจสอบ <strong>Station iSmart OEE</strong></span>
         <button class="btn btn-primary" type="button" onclick="submitChecksheet()">บันทึกผล</button>
@@ -486,80 +474,80 @@ const ALL_SECTIONS = [
     idx: 0, num: '1',
     title: 'ระบบกลไกและชุดสายพานลำเลียง',
     items: [
-      { seq: 1, component: 'สายพานลำเลียง (Conveyor)', checkItem: 'ตรวจสอบสภาพสายพาน การสึกหรอ ความตึง และการเคลื่อนที่', method: 'ตรวจสอบด้วยสายตาและทดลองเดินระบบตามขั้นตอนปฏิบัติงาน' },
-      { seq: 2, component: 'รางเลื่อน/Linear Guide', checkItem: 'ตรวจสอบรางเลื่อน การยึดติด และการเคลื่อนที่', method: 'ทดลองเคลื่อนที่ สังเกตการติดขัดหรือเสียงผิดปกติ' },
-      { seq: 3, component: 'ชุดจับยึด/แท่นวางชิ้นงาน', checkItem: 'ตรวจสอบความแน่น ตำแหน่ง และสภาพชิ้นส่วน', method: 'ตรวจสอบด้วยสายตาและทดสอบการทำงาน' },
-      { seq: 4, component: 'ชุดขับเคลื่อน/มอเตอร์ (ถ้ามี)', checkItem: 'ตรวจสอบการทำงานและเสียงหรือความร้อนผิดปกติ', method: 'สังเกตขณะเดินระบบ โดยไม่สัมผัสชิ้นส่วนที่กำลังเคลื่อนที่' },
-      { seq: 5, component: 'โครงสร้างและจุดยึด', checkItem: 'ตรวจสอบนอต จุดยึด และโครงสร้างไม่หลวม', method: 'ตรวจสอบด้วยสายตาและเครื่องมือที่เหมาะสมเมื่อได้รับอนุญาต' }
+      { component: 'สายพานลำเลียง (Conveyor)', checkItem: 'ตรวจสอบสภาพสายพาน การสึกหรอ ความตึง และการเคลื่อนที่' },
+      { component: 'รางเลื่อน/Linear Guide', checkItem: 'ตรวจสอบรางเลื่อน การยึดติด และการเคลื่อนที่' },
+      { component: 'ชุดจับยึด/แท่นวางชิ้นงาน', checkItem: 'ตรวจสอบความแน่น ตำแหน่ง และสภาพชิ้นส่วน' },
+      { component: 'ชุดขับเคลื่อน/มอเตอร์ (ถ้ามี)', checkItem: 'ตรวจสอบการทำงานและเสียงหรือความร้อนผิดปกติ' },
+      { component: 'โครงสร้างและจุดยึด', checkItem: 'ตรวจสอบนอต จุดยึด และโครงสร้างไม่หลวม' }
     ]
   },
   {
     idx: 1, num: '2',
     title: 'ระบบตรวจจับและเซนเซอร์',
     items: [
-      { seq: 6, component: 'Sensor ตรวจจับชิ้นงาน', checkItem: 'ตรวจสอบตำแหน่งติดตั้ง ความแน่น และสภาพภายนอก', method: 'ตรวจสอบตำแหน่งและทดสอบการตรวจจับชิ้นงาน' },
-      { seq: 7, component: 'Sensor / Proximity Sensor อื่น ๆ', checkItem: 'ตรวจสอบการตอบสนองตามหน้าที่ของเซนเซอร์', method: 'ทดสอบตามขั้นตอนการทำงานของสถานี' },
-      { seq: 8, component: 'สายสัญญาณเซนเซอร์', checkItem: 'ตรวจสอบสาย ขั้วต่อ และร่องรอยการชำรุด', method: 'ตรวจสอบด้วยสายตาและทดสอบสัญญาณ' }
+      { component: 'Sensor ตรวจจับชิ้นงาน', checkItem: 'ตรวจสอบตำแหน่งติดตั้ง ความแน่น และสภาพภายนอก' },
+      { component: 'Sensor / Proximity Sensor อื่น ๆ', checkItem: 'ตรวจสอบการตอบสนองตามหน้าที่ของเซนเซอร์' },
+      { component: 'สายสัญญาณเซนเซอร์', checkItem: 'ตรวจสอบสาย ขั้วต่อ และร่องรอยการชำรุด' }
     ]
   },
   {
     idx: 2, num: '3',
     title: 'ระบบควบคุมและอุปกรณ์ควบคุม',
     items: [
-      { seq: 9, component: 'PLC', checkItem: 'ตรวจสอบไฟแสดงสถานะและสถานะการทำงาน', method: 'ตรวจสอบไฟสถานะและสถานะ PLC ผ่านวิธีที่ผู้ดูแลระบบอนุญาต' },
-      { seq: 10, component: 'Terminal Block', checkItem: 'ตรวจสอบจุดต่อสายและสภาพขั้วต่อ', method: 'ตรวจสอบด้วยสายตา; ตรวจความแน่นเมื่อปิดแหล่งจ่ายและได้รับอนุญาต' },
-      { seq: 11, component: 'รีเลย์/อุปกรณ์ควบคุม', checkItem: 'ตรวจสอบสภาพและการตอบสนองของอุปกรณ์', method: 'ตรวจสอบไฟแสดงสถานะและทดสอบตามขั้นตอน' },
-      { seq: 12, component: 'ปุ่มควบคุม/สวิตช์', checkItem: 'ตรวจสอบปุ่ม Start/Stop และสวิตช์ที่เกี่ยวข้อง', method: 'ทดสอบการตอบสนองตามขั้นตอนการใช้งาน' }
+      { component: 'PLC', checkItem: 'ตรวจสอบไฟแสดงสถานะและสถานะการทำงาน' },
+      { component: 'Terminal Block', checkItem: 'ตรวจสอบจุดต่อสายและสภาพขั้วต่อ' },
+      { component: 'รีเลย์/อุปกรณ์ควบคุม', checkItem: 'ตรวจสอบสภาพและการตอบสนองของอุปกรณ์' },
+      { component: 'ปุ่มควบคุม/สวิตช์', checkItem: 'ตรวจสอบปุ่ม Start/Stop และสวิตช์ที่เกี่ยวข้อง' }
     ]
   },
   {
     idx: 3, num: '4',
     title: 'ระบบไฟฟ้าและแหล่งจ่ายไฟ',
     items: [
-      { seq: 13, component: 'Power Supply', checkItem: 'ตรวจสอบไฟแสดงสถานะและความพร้อมใช้งาน', method: 'ตรวจสอบไฟสถานะและค่าทางไฟฟ้าโดยผู้มีความรู้' },
-      { seq: 14, component: 'สายไฟและสายจ่ายกำลัง', checkItem: 'ตรวจสอบฉนวน รอยชำรุด และการจัดเก็บสาย', method: 'ตรวจสอบด้วยสายตา โดยไม่สัมผัสส่วนที่มีไฟ' },
-      { seq: 15, component: 'อุปกรณ์ป้องกัน/เบรกเกอร์', checkItem: 'ตรวจสอบสภาพภายนอกและสถานะอุปกรณ์', method: 'ตรวจสอบตำแหน่งและสถานะ โดยไม่ปรับตั้งหากไม่ได้รับอนุญาต' }
+      { component: 'Power Supply', checkItem: 'ตรวจสอบไฟแสดงสถานะและความพร้อมใช้งาน' },
+      { component: 'สายไฟและสายจ่ายกำลัง', checkItem: 'ตรวจสอบฉนวน รอยชำรุด และการจัดเก็บสาย' },
+      { component: 'อุปกรณ์ป้องกัน/เบรกเกอร์', checkItem: 'ตรวจสอบสภาพภายนอกและสถานะอุปกรณ์' }
     ]
   },
   {
     idx: 4, num: '5',
     title: 'ระบบสื่อสารและเครือข่าย',
     items: [
-      { seq: 16, component: 'สาย LAN / Ethernet', checkItem: 'ตรวจสอบสายและหัวต่อ ไม่มีรอยชำรุดหรือหลวม', method: 'ตรวจสอบด้วยสายตาและทดสอบการเชื่อมต่อ' },
-      { seq: 17, component: 'Switch / อุปกรณ์เครือข่าย (ถ้ามี)', checkItem: 'ตรวจสอบไฟสถานะและการเชื่อมต่อ', method: 'ตรวจสอบไฟ Link/Activity และทดสอบสื่อสาร' },
-      { seq: 18, component: 'การสื่อสาร PLC กับระบบ OEE', checkItem: 'ตรวจสอบการรับส่งข้อมูลระหว่างอุปกรณ์', method: 'ตรวจสอบสถานะการเชื่อมต่อและค่าข้อมูลที่รับได้' }
+      { component: 'สาย LAN / Ethernet', checkItem: 'ตรวจสอบสายและหัวต่อ ไม่มีรอยชำรุดหรือหลวม' },
+      { component: 'Switch / อุปกรณ์เครือข่าย (ถ้ามี)', checkItem: 'ตรวจสอบไฟสถานะและการเชื่อมต่อ' },
+      { component: 'การสื่อสาร PLC กับระบบ OEE', checkItem: 'ตรวจสอบการรับส่งข้อมูลระหว่างอุปกรณ์' }
     ]
   },
   {
     idx: 5, num: '6',
     title: 'ระบบแสดงสถานะและ Dashboard',
     items: [
-      { seq: 19, component: 'Monitor / จอแสดงผล', checkItem: 'ตรวจสอบภาพ ความชัดเจน และการแสดงผล', method: 'เปิดใช้งานและตรวจสอบการแสดงผล' },
-      { seq: 20, component: 'Tower Light', checkItem: 'ทดสอบไฟแสดงสถานะแต่ละสีตามการทำงาน', method: 'ทดสอบแต่ละสถานะตามขั้นตอนที่กำหนด' },
-      { seq: 21, component: 'หน้าจอแสดงผลการผลิต', checkItem: 'ตรวจสอบ Actual, Target, Diff, Good, NG และข้อมูลที่เกี่ยวข้อง', method: 'เปรียบเทียบค่าบนหน้าจอกับสถานะ/ข้อมูลต้นทาง' },
-      { seq: 22, component: 'ข้อมูลเวลาและสถานะ', checkItem: 'ตรวจสอบวันที่ เวลา และสถานะการทำงาน', method: 'เปรียบเทียบกับเวลาปัจจุบันและสถานะจริง' }
+      { component: 'Monitor / จอแสดงผล', checkItem: 'ตรวจสอบภาพ ความชัดเจน และการแสดงผล' },
+      { component: 'Tower Light', checkItem: 'ทดสอบไฟแสดงสถานะแต่ละสีตามการทำงาน' },
+      { component: 'หน้าจอแสดงผลการผลิต', checkItem: 'ตรวจสอบ Actual, Target, Diff, Good, NG และข้อมูลที่เกี่ยวข้อง' },
+      { component: 'ข้อมูลเวลาและสถานะ', checkItem: 'ตรวจสอบวันที่ เวลา และสถานะการทำงาน' }
     ]
   },
   {
     idx: 6, num: '7',
     title: 'ระบบประมวลผลและคำนวณ OEE',
     items: [
-      { seq: 23, component: 'ข้อมูล Good / Reject', checkItem: 'ตรวจสอบการนับและบันทึกจำนวนชิ้นงานดีและชิ้นงานเสีย', method: 'เปรียบเทียบกับจำนวนชิ้นงานจากกระบวนการ' },
-      { seq: 24, component: 'Operating Time', checkItem: 'ตรวจสอบการบันทึกเวลาการทำงาน', method: 'ทวนสอบกับช่วงเวลาที่สถานีทำงาน' },
-      { seq: 25, component: 'Downtime', checkItem: 'ตรวจสอบการบันทึกเวลาหยุดและสาเหตุการหยุด', method: 'ทวนสอบกับเหตุการณ์หยุดที่เกิดขึ้น' },
-      { seq: 26, component: 'Availability (A)', checkItem: 'ตรวจสอบค่าที่คำนวณและแสดงผล', method: 'ทวนสอบกับข้อมูลเวลาที่ใช้คำนวณ' },
-      { seq: 27, component: 'Performance (P)', checkItem: 'ตรวจสอบค่าที่คำนวณและแสดงผล', method: 'ทวนสอบกับข้อมูลเวลา/จำนวนการผลิตที่ใช้คำนวณ' },
-      { seq: 28, component: 'Quality (Q)', checkItem: 'ตรวจสอบค่าที่คำนวณและแสดงผล', method: 'ทวนสอบกับข้อมูล Good และ Reject' },
-      { seq: 29, component: 'OEE', checkItem: 'ตรวจสอบค่าประสิทธิผลโดยรวมที่แสดงผล', method: 'ทวนสอบจากค่า A, P และ Q ตามสูตรที่ระบบใช้งาน' },
-      { seq: 30, component: 'การจัดเก็บข้อมูล', checkItem: 'ตรวจสอบข้อมูลต่อเนื่อง ไม่สูญหายหรือซ้ำผิดปกติ', method: 'ตรวจสอบข้อมูลย้อนหลังและเวลาในการบันทึก' }
+      { component: 'ข้อมูล Good / Reject', checkItem: 'ตรวจสอบการนับและบันทึกจำนวนชิ้นงานดีและชิ้นงานเสีย' },
+      { component: 'Operating Time', checkItem: 'ตรวจสอบการบันทึกเวลาการทำงาน' },
+      { component: 'Downtime', checkItem: 'ตรวจสอบการบันทึกเวลาหยุดและสาเหตุการหยุด' },
+      { component: 'Availability (A)', checkItem: 'ตรวจสอบค่าที่คำนวณและแสดงผล' },
+      { component: 'Performance (P)', checkItem: 'ตรวจสอบค่าที่คำนวณและแสดงผล' },
+      { component: 'Quality (Q)', checkItem: 'ตรวจสอบค่าที่คำนวณและแสดงผล' },
+      { component: 'OEE', checkItem: 'ตรวจสอบค่าประสิทธิผลโดยรวมที่แสดงผล' },
+      { component: 'การจัดเก็บข้อมูล', checkItem: 'ตรวจสอบข้อมูลต่อเนื่อง ไม่สูญหายหรือซ้ำผิดปกติ' }
     ]
   },
   {
     idx: 7, num: '8',
     title: 'การทดสอบหลังตรวจสอบและบำรุงรักษา',
     items: [
-      { seq: 31, component: 'การทดสอบการทำงานรวม', checkItem: 'ทดสอบการทำงานของสถานีหลังการตรวจสอบหรือแก้ไข', method: 'ทดลองเดินระบบตามขั้นตอนและตรวจสอบผลการทำงาน' },
-      { seq: 32, component: 'การบันทึกผลการดำเนินงาน', checkItem: 'บันทึกปัญหา สาเหตุ การแก้ไข และผลทดสอบ', method: 'ตรวจสอบความครบถ้วนของบันทึกและหลักฐาน' }
+      { component: 'การทดสอบการทำงานรวม', checkItem: 'ทดสอบการทำงานของสถานีหลังการตรวจสอบหรือแก้ไข' },
+      { component: 'การบันทึกผลการดำเนินงาน', checkItem: 'บันทึกปัญหา สาเหตุ การแก้ไข และผลทดสอบ' }
     ]
   }
 ];
@@ -567,10 +555,8 @@ const ALL_SECTIONS = [
 const ALL_ITEMS = ALL_SECTIONS.flatMap(s =>
   s.items.map((item, iIdx) => ({
     key: `${s.idx}_${iIdx}`,
-    seq: item.seq,
     component: item.component,
-    checkItem: item.checkItem,
-    method: item.method
+    checkItem: item.checkItem
   }))
 );
 
@@ -592,13 +578,9 @@ function renderSectionCard(sec) {
         const val = answers[key] || '';
         return `
           <div class="item-row">
-            <div class="item-info">
-              <div class="item-main">
-                <span class="item-seq">#${item.seq}</span>
-                <span class="item-comp">${item.component}</span>
-                <span class="item-desc">— ${item.checkItem}</span>
-              </div>
-              <span class="item-method">เกณฑ์/วิธี: ${item.method}</span>
+            <div class="item-label">
+              <strong>${item.component}</strong>
+              <span class="item-sub">— ${item.checkItem}</span>
             </div>
             <div class="choice-group">
               <button type="button" class="choice-btn ok ${val === 'ปกติ' ? 'active' : ''}" onclick="setChoice('${key}', 'ปกติ')">ปกติ</button>
