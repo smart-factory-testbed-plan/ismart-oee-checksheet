@@ -90,7 +90,7 @@
     h1 { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.2px; }
     .sub { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
 
-    .action-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .action-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .btn {
       background: #161f30;
       border: 1px solid var(--border-bright);
@@ -103,6 +103,10 @@
       cursor: pointer;
       transition: 0.15s;
       white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .btn:hover { background: #1f2b42; border-color: #64748b; }
     .btn-primary {
@@ -365,10 +369,10 @@
             <span class="tag-sync" id="syncBadge">พร้อมบันทึก</span>
           </div>
           <h1>แบบตรวจสอบและบำรุงรักษาอุปกรณ์</h1>
-          
         </div>
       </div>
       <div class="action-bar">
+        <a class="btn btn-primary" href="https://smart-factory-testbed-plan.github.io/testbed-inspection-portal/">หน้า Home</a>
         <button class="btn" type="button" onclick="markAllOK()">เลือก "ปกติ" ทั้งหมด</button>
         <button class="btn" type="button" onclick="clearForm()">ล้างค่า</button>
         <button class="btn btn-primary" type="button" onclick="submitChecksheet()">บันทึกผล</button>
@@ -513,7 +517,7 @@ const ALL_SECTIONS = [
   {
     idx: 5, num: '6',
     title: 'ระบบแสดงสถานะและ Dashboard',
-    items: [ 
+    items: [
       'Monitor / จอแสดงผล',
       'Tower Light',
       'หน้าจอแสดงผลการผลิต',
